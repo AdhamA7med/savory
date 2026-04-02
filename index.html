@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>مطعم سڤوري | أفضل مطعم، وجبات لذيذة وتوصيل سريع</title>
+    <meta name="description" content="أفضل مطعم يقدم وجبات لذيذة وتوصيل سريع. استمتع بتجربة طعام لا تُنسى في أجواء راقية.">
+    <meta name="keywords" content="أفضل مطعم, مطعم قريب مني, توصيل سريع, وجبات لذيذة, طعام احترافي, منيو مطعم">
+    <meta name="author" content="Savory Restaurant">
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ================= Base Variables & Reset ================= */
+        :root {
+            --primary-color: #ff4757; /* الشهي الأحمر */
+            --secondary-color: #ffa502; /* البرتقالي */
+            --dark-bg: #1e1e1e;
+            --darker-bg: #111111;
+            --light-bg: #f8f9fa;
+            --text-dark: #2f3542;
+            --text-light: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ================= Typography & Utilities ================= */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            color: var(--darker-bg);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 0;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+        }
+
+        .btn-outline:hover {
+            background: var(--text-light);
+            color: var(--text-dark);
+        }
+
+        /* ================= Navbar ================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 20px 0;
+        }
+
+        header.scrolled {
+            background-color: var(--darker-bg);
+            padding: 10px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ================= Hero Section ================= */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(17, 17, 17, 0.8), rgba(17, 17, 17, 0.6)), 
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop') center/cover fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            color: #dcdde1;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* ================= About Section ================= */
+        .about {
+            background-color: var(--light-bg);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-img img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            color: #57606f;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* ================= Menu Section ================= */
+        .menu {
+            background-color: #fff;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--light-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .menu-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .menu-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-card:hover .menu-img img {
+            transform: scale(1.1);
+        }
+
+        .menu-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .menu-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--darker-bg);
+        }
+
+        .menu-info p {
+            color: #747d8c;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        /* ================= Testimonials ================= */
+        .testimonials {
+            background: linear-gradient(rgba(17,17,17,0.9), rgba(17,17,17,0.9)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1974&auto=format&fit=crop') center/cover fixed;
+            color: var(--text-light);
+        }
+
+        .testimonials .section-title {
+            color: var(--text-light);
+        }
+
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testi-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .stars {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .testi-card p {
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .client-name {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* ================= Contact Section ================= */
+        .contact {
+            background-color: var(--light-bg);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: #fff;
+            padding: 40px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .contact-item i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .contact-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .contact-item p {
+            color: #57606f;
+        }
+
+        .social-links {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            background: var(--dark-bg);
+            color: #fff;
+            border-radius: 50%;
+            margin: 0 10px;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: rotate(360deg);
+        }
+
+        /* ================= Footer ================= */
+        footer {
+            background: var(--darker-bg);
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #333;
+        }
+
+        /* ================= Floating Elements ================= */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            animation: pulse 2s infinite;
+            transition: var(--transition);
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background-color: var(--secondary-color);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* ================= Responsive Design (Mobile First Approach handled via max-width) ================= */
+        @media (max-width: 991px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--darker-bg);
+                flex-direction: column;
+                padding: 20px 0;
+                gap: 15px;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: all 0.4s ease-out;
+            }
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero-btns {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <nav>
+            <div class="logo">
+                <i class="fas fa-utensils"></i> سڤوري
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#menu">المنيو</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#testimonials">الآراء</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+                <li><a href="#menu" class="btn btn-primary" style="padding: 8px 20px;">اطلب الآن</a></li>
+            </ul>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <h1>أفضل تجربة تذوق في المدينة</h1>
+            <p>استمتع بأشهى الأطباق المحضرة بشغف باستخدام مكونات طازجة عالية الجودة. وجبات لذيذة وتوصيل سريع أينما كنت، لأن راحتك هي أولويتنا.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn btn-primary">عرض المنيو</a>
+                <a href="#contact" class="btn btn-outline">احجز طاولتك</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about container" id="about">
+        <h2 class="section-title" data-aos="fade-up">قصتنا</h2>
+        <div class="about-grid">
+            <div class="about-text" data-aos="fade-left" data-aos-duration="1000">
+                <h3>شغف الطهي يجمعنا</h3>
+                <p>نحن لسنا مجرد مطعم، بل نحن وجهة لعشاق الطعام الفاخر. بدأنا رحلتنا بشغف كبير لتقديم وصفات مبتكرة تمزج بين النكهات الأصيلة واللمسات العصرية.</p>
+                <p>فريقنا من أمهر الطهاة يحرص دائمًا على اختيار أفضل المكونات لتقديم أطباق ترضي جميع الأذواق. سواء كنت تبحث عن وجبة سريعة أو عشاء رومانسي، نحن هنا لنجعل تجربتك استثنائية.</p>
+                <a href="#menu" class="btn btn-primary mt-3">اكتشف أطباقنا</a>
+            </div>
+            <div class="about-img" data-aos="fade-right" data-aos-duration="1000">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format&fit=crop" alt="طهاة المطعم" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <section class="menu container" id="menu">
+        <h2 class="section-title" data-aos="fade-up">أطباقنا المميزة</h2>
+        <div class="menu-grid">
+            <div class="menu-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="menu-img">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1899&auto=format&fit=crop" alt="برجر كلاسيك" loading="lazy">
+                </div>
+                <div class="menu-info">
+                    <h3>برجر سڤوري الكلاسيكي</h3>
+                    <p>لحم بقري صافي مع جبنة الشيدر الذائبة، خس مقرمش وصوص المطعم الخاص.</p>
+                    <span class="price">150 ج.م</span>
+                    <a href="https://wa.me/201153903786" class="btn btn-primary" target="_blank">اطلب الآن</a>
+                </div>
+            </div>
+            <div class="menu-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="menu-img">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070&auto=format&fit=crop" alt="بيتزا مارجريتا" loading="lazy">
+                </div>
+                <div class="menu-info">
+                    <h3>بيتزا مارجريتا الإيطالية</h3>
+                    <p>عجينة رقيقة محضرة يدوياً، صوص الطماطم الطازج، جبنة الموتزاريلا والريحان.</p>
+                    <span class="price">180 ج.م</span>
+                    <a href="https://wa.me/201153903786" class="btn btn-primary" target="_blank">اطلب الآن</a>
+                </div>
+            </div>
+            <div class="menu-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="menu-img">
+                    <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=1913&auto=format&fit=crop" alt="ستيك مشوي" loading="lazy">
+                </div>
+                <div class="menu-info">
+                    <h3>ستيك ريب آي مشوي</h3>
+                    <p>قطعة ستيك غنية بالعصارة مشوية حسب الطلب مع خضار سوتيه وبطاطس مهروسة.</p>
+                    <span class="price">350 ج.م</span>
+                    <a href="https://wa.me/201153903786" class="btn btn-primary" target="_blank">اطلب الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials container" id="testimonials">
+        <h2 class="section-title" data-aos="fade-up">آراء عملائنا</h2>
+        <div class="testi-grid">
+            <div class="testi-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"أفضل مطعم جربته على الإطلاق! جودة الأكل ممتازة، التوصيل سريع جداً، والأكل وصل ساخن. أنصح به بشدة."</p>
+                <h4 class="client-name">- أحمد محمود</h4>
+            </div>
+            <div class="testi-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p>"البرجر عندهم خيال! اللحم طازج والصوص الخاص بهم يعطي نكهة لا تُقاوم. خدمة العملاء راقية جداً."</p>
+                <h4 class="client-name">- سارة خالد</h4>
+            </div>
+            <div class="testi-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"المكان نظيف جداً والأسعار مناسبة مقارنة بالجودة. تجربة طعام استثنائية وسأكرر الزيارة قريباً بالتأكيد."</p>
+                <h4 class="client-name">- محمد علي</h4>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact container" id="contact">
+        <h2 class="section-title" data-aos="fade-up">تواصل معنا</h2>
+        <div class="contact-content">
+            <div class="contact-item" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>العنوان</h4>
+                <p>الجيزة، مصر</p>
+            </div>
+            <div class="contact-item" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-phone"></i>
+                <h4>اتصل بنا</h4>
+                <p dir="ltr">+20 115 390 3786</p>
+            </div>
+            <div class="contact-item" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-envelope"></i>
+                <h4>البريد الإلكتروني</h4>
+                <p>info@savory-rest.com</p>
+            </div>
+        </div>
+        
+        <div class="social-links" data-aos="fade-up" data-aos-delay="400">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 مطعم سڤوري</p>
+    </footer>
+
+    <a href="https://wa.me/201153903786" class="floating-whatsapp" target="_blank" aria-label="تواصل عبر الواتساب">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="scroll-top" id="scrollTopBtn" aria-label="العودة للأعلى">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            once: true, // Animation happens only once
+            offset: 100 // Offset (in px) from the original trigger point
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Navbar Scroll Effect & Scroll To Top Button
+        const header = document.getElementById('header');
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', () => {
+            // Navbar background
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Scroll to top button visibility
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        // Scroll To Top Click Functionality
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
